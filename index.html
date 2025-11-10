@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Univers Creator - Comprehensive Universe Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <i class="fas fa-globe-americas"></i>
+            <span>Univers Creator</span>
+        </div>
+        <div class="universe-selector">
+            <i class="fas fa-universe"></i>
+            <select id="universeSelect">
+                <option value="">Select Universe</option>
+            </select>
+        </div>
+        <div class="header-actions">
+            <button id="newUniverseBtn">
+                <i class="fas fa-plus"></i>
+                <span>New Universe</span>
+            </button>
+            <button id="manageUniversesBtn">
+                <i class="fas fa-sliders-h"></i>
+                <span>Manage</span>
+            </button>
+            <button id="importBtn">
+                <i class="fas fa-file-import"></i>
+                <span>Import</span>
+            </button>
+            <button id="exportBtn">
+                <i class="fas fa-file-export"></i>
+                <span>Export</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-toggle" id="sidebarToggle">
+            <i class="fas fa-chevron-left"></i>
+        </div>
+        <nav class="nav-menu">
+            <a href="#" class="nav-item active" data-page="dashboard">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-page="characters">
+                <i class="fas fa-users"></i>
+                <span>Characters</span>
+            </a>
+            <a href="#" class="nav-item" data-page="locations">
+                <i class="fas fa-map-marked-alt"></i>
+                <span>Locations</span>
+            </a>
+            <a href="#" class="nav-item" data-page="groups">
+                <i class="fas fa-people-group"></i>
+                <span>Groups</span>
+            </a>
+            <a href="#" class="nav-item" data-page="timeline">
+                <i class="fas fa-history"></i>
+                <span>Timeline</span>
+            </a>
+            <a href="#" class="nav-item" data-page="visualization">
+                <i class="fas fa-project-diagram"></i>
+                <span>Visualization</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Dashboard Page -->
+        <div class="page active" id="dashboard">
+            <h1>Universe Dashboard</h1>
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-card-title">Characters</div>
+                        <div class="stat-card-icon"
+                            style="background: rgba(74, 111, 165, 0.1); color: var(--primary-color);">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card-value" id="characterCount">0</div>
+                    <div class="stat-card-change positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>Added recently</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-card-title">Locations</div>
+                        <div class="stat-card-icon"
+                            style="background: rgba(108, 92, 231, 0.1); color: var(--secondary-color);">
+                            <i class="fas fa-map-marked-alt"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card-value" id="locationCount">0</div>
+                    <div class="stat-card-change positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>Added recently</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-card-title">Groups</div>
+                        <div class="stat-card-icon"
+                            style="background: rgba(0, 184, 148, 0.1); color: var(--accent-color);">
+                            <i class="fas fa-people-group"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card-value" id="groupCount">0</div>
+                    <div class="stat-card-change positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>Added recently</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-card-title">Timeline Events</div>
+                        <div class="stat-card-icon"
+                            style="background: rgba(253, 203, 110, 0.1); color: var(--warning-color);">
+                            <i class="fas fa-history"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card-value" id="eventCount">0</div>
+                    <div class="stat-card-change positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>Added recently</span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-container">
+                <div class="form-header">
+                    <h2 class="form-title">Recent Activity</h2>
+                </div>
+                <div id="recentActivity">
+                    <p>No recent activity to display.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Characters Page -->
+        <div class="page" id="characters">
+            <div class="form-container">
+                <div class="form-header">
+                    <h2 class="form-title">Add New Character</h2>
+                </div>
+                <form id="characterForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="characterName">Name</label>
+                            <input type="text" class="form-control" id="characterName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="characterTitle">Title/Role</label>
+                            <input type="text" class="form-control" id="characterTitle">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="characterSpecies">Species</label>
+                            <input type="text" class="form-control" id="characterSpecies">
+                        </div>
+                        <div class="form-group">
+                            <label for="characterHomeworld">Homeworld</label>
+                            <select class="form-control" id="characterHomeworld">
+                                <option value="">Select Location</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="characterDescription">Description</label>
+                        <textarea class="form-control" id="characterDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="characterRelationships">Relationships</label>
+                        <div id="relationshipsContainer">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <select class="form-control relationship-type">
+                                        <option value="">Select Type</option>
+                                        <option value="ally">Ally</option>
+                                        <option value="enemy">Enemy</option>
+                                        <option value="family">Family</option>
+                                        <option value="mentor">Mentor</option>
+                                        <option value="student">Student</option>
+                                        <option value="member_of">Member of (Group)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <select class="form-control relationship-target-type">
+                                        <option value="character">Character</option>
+                                        <option value="group">Group</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <select class="form-control relationship-target">
+                                        <option value="">Select Target</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <button type="button" class="btn btn-secondary" id="addRelationshipBtn">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="btn-group">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i>
+                            Save Character
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="clearCharacterForm">
+                            <i class="fas fa-times"></i>
+                            Clear
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="table-container">
+                <div class="table-header">
+                    <h2>Characters</h2>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="characterSearch" placeholder="Search characters...">
+                    </div>
+                </div>
+                <table id="charactersTable">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Title</th>
+                            <th>Species</th>
+                            <th>Homeworld</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="charactersTableBody">
+                        <!-- Characters will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Locations Page -->
+        <div class="page" id="locations">
+            <div class="form-container">
+                <div class="form-header">
+                    <h2 class="form-title">Add New Location</h2>
+                </div>
+                <form id="locationForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="locationName">Name</label>
+                            <input type="text" class="form-control" id="locationName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="locationType">Type</label>
+                            <select class="form-control" id="locationType">
+                                <option value="planet">Planet</option>
+                                <option value="moon">Moon</option>
+                                <option value="station">Space Station</option>
+                                <option value="city">City</option>
+                                <option value="region">Region</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="locationClimate">Climate</label>
+                            <input type="text" class="form-control" id="locationClimate">
+                        </div>
+                        <div class="form-group">
+                            <label for="locationTerrain">Terrain</label>
+                            <input type="text" class="form-control" id="locationTerrain">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="locationDescription">Description</label>
+                        <textarea class="form-control" id="locationDescription" rows="3"></textarea>
+                    </div>
+
+                    <!-- ADDED: Location relationships UI -->
+                    <div class="form-group">
+                        <label for="locationRelationships">Relationships</label>
+                        <div id="locationRelationshipsContainer">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <select class="form-control location-relationship-type" id="locationRelationshipType">
+                                        <option value="">Select Relationship</option>
+                                        <option value="region_of">Region of (region -> planet)</option>
+                                        <option value="moon_of">Moon of (moon -> planet)</option>
+                                        <option value="located_in">Located in</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <select class="form-control location-relationship-target" id="locationRelationshipTarget">
+                                        <option value="">Select Target Location</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <button type="button" class="btn btn-secondary" id="addLocationRelationshipBtn">
+                                        <i class="fas fa-plus"></i> Add
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i>
+                            Save Location
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="clearLocationForm">
+                            <i class="fas fa-times"></i>
+                            Clear
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="table-container">
+                <div class="table-header">
+                    <h2>Locations</h2>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="locationSearch" placeholder="Search locations...">
+                    </div>
+                </div>
+                <table id="locationsTable">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Type</th>
+                            <th>Climate</th>
+                            <th>Terrain</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="locationsTableBody">
+                        <!-- Locations will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Groups Page -->
+        <div class="page" id="groups">
+            <div class="form-container">
+                <div class="form-header">
+                    <h2 class="form-title">Add New Group</h2>
+                </div>
+                <form id="groupForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="groupName">Name</label>
+                            <input type="text" class="form-control" id="groupName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="groupType">Type</label>
+                            <input type="text" class="form-control" id="groupType" list="groupTypeSuggestions" placeholder="e.g., Guild, Fleet, Clan">
+                            <datalist id="groupTypeSuggestions">
+                                <option value="Guild">Guild</option>
+                                <option value="Clan">Clan</option>
+                                <option value="Order">Order</option>
+                                <option value="Squadron">Squadron</option>
+                                <option value="Council">Council</option>
+                                <option value="Expedition">Expedition</option>
+                                <option value="Alliance">Alliance</option>
+                            </datalist>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="groupGoals">Goals</label>
+                        <textarea class="form-control" id="groupGoals" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="groupDescription">Description</label>
+                        <textarea class="form-control" id="groupDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="groupMembers">Members</label>
+                        <select class="form-control" id="groupMembers" multiple size="6">
+                            <!-- Characters will be listed here -->
+                        </select>
+                        <small style="color:#636e72;">Maintenez Ctrl (Windows) ou Cmd (Mac) pour sélectionner plusieurs membres.</small>
+                    </div>
+                    <div class="btn-group">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i>
+                            Save Group
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="clearGroupForm">
+                            <i class="fas fa-times"></i>
+                            Clear
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="table-container">
+                <div class="table-header">
+                    <h2>Groups</h2>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="groupSearch" placeholder="Search groups...">
+                    </div>
+                </div>
+                <table id="groupsTable">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Type</th>
+                            <th>Members</th>
+                            <th>Goals</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="groupsTableBody">
+                        <!-- Groups will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Timeline Page -->
+        <div class="page" id="timeline">
+            <div class="form-container">
+                <div class="form-header">
+                    <h2 class="form-title">Add New Event</h2>
+                </div>
+                <form id="eventForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="eventTitle">Event Title</label>
+                            <input type="text" class="form-control" id="eventTitle" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="eventDate">Date</label>
+                            <input type="text" class="form-control" id="eventDate" placeholder="e.g., Year 1000">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventDescription">Description</label>
+                        <textarea class="form-control" id="eventDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventImpact">Impact</label>
+                        <textarea class="form-control" id="eventImpact" rows="2"></textarea>
+                    </div>
+                    <div class="btn-group">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i>
+                            Save Event
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="clearEventForm">
+                            <i class="fas fa-times"></i>
+                            Clear
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="table-container">
+                <div class="table-header">
+                    <h2>Timeline Events</h2>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="eventSearch" placeholder="Search events...">
+                    </div>
+                </div>
+                <table id="eventsTable">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Event</th>
+                            <th>Impact</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="eventsTableBody">
+                        <!-- Events will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Visualization Page -->
+        <div class="page" id="visualization">
+            <div class="form-container">
+                <div class="form-header">
+                    <h2 class="form-title">Relationship Visualization</h2>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="vizType">Visualization Type</label>
+                        <select class="form-control" id="vizType">
+                            <option value="characters">Character Relationships</option>
+                            <option value="locations">Location Connections</option>
+                            <option value="groups">Group Networks</option>
+                            <option value="all">All Connections</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>&nbsp;</label>
+                        <button class="btn btn-primary" id="updateVisualization">
+                            <i class="fas fa-sync"></i>
+                            Update Visualization
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="viz-container">
+                <div class="viz-controls">
+                    <button id="zoomInBtn">
+                        <i class="fas fa-search-plus"></i>
+                    </button>
+                    <button id="zoomOutBtn">
+                        <i class="fas fa-search-minus"></i>
+                    </button>
+                    <button id="resetZoomBtn">
+                        <i class="fas fa-compress"></i>
+                    </button>
+                </div>
+                <div id="graph"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <!-- New Universe Modal -->
+    <div class="modal" id="newUniverseModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Create New Universe</h3>
+                <button class="modal-close" id="closeNewUniverseModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="universe-form" id="newUniverseForm">
+                    <div class="form-group">
+                        <label for="universeName">Universe Name</label>
+                        <input type="text" class="form-control" id="universeName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="universeDescription">Description</label>
+                        <textarea class="form-control" id="universeDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="universeType">Universe Type</label>
+                        <select class="form-control" id="universeType">
+                            <option value="fantasy">Fantasy</option>
+                            <option value="scifi">Science Fiction</option>
+                            <option value="modern">Modern</option>
+                            <option value="historical">Historical</option>
+                            <option value="mixed">Mixed</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelNewUniverse">Cancel</button>
+                <button class="btn btn-primary" id="createUniverseBtn">
+                    <i class="fas fa-plus"></i>
+                    Create Universe
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Manage Universes Modal -->
+    <div class="modal" id="manageUniversesModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Manage Universes</h3>
+                <button class="modal-close" id="closeManageUniversesModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Type</th>
+                                <th>Entities</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="universesTableBody">
+                            <!-- Universes will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="closeManageUniverses">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Character Edit Modal -->
+    <div class="modal" id="editCharacterModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Edit Character</h3>
+                <button class="modal-close" id="closeEditCharacterModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="editCharacterForm">
+                    <input type="hidden" id="editCharacterId">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editCharacterName">Name</label>
+                            <input type="text" class="form-control" id="editCharacterName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editCharacterTitle">Title/Role</label>
+                            <input type="text" class="form-control" id="editCharacterTitle">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editCharacterSpecies">Species</label>
+                            <input type="text" class="form-control" id="editCharacterSpecies">
+                        </div>
+                        <div class="form-group">
+                            <label for="editCharacterHomeworld">Homeworld</label>
+                            <select class="form-control" id="editCharacterHomeworld">
+                                <option value="">Select Location</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="editCharacterDescription">Description</label>
+                        <textarea class="form-control" id="editCharacterDescription" rows="3"></textarea>
+                    </div>
+
+                    
+                    <!-- ADDED: Edit character relationships -->
+                    <div class="form-group">
+                        <label for="editCharacterRelationships">Relationships</label>
+                        <div id="editRelationshipsContainer">
+                            <!-- relationship rows injected here -->
+                        </div>
+                        <button type="button" class="btn btn-secondary" id="addEditRelationshipBtn">
+                            <i class="fas fa-plus"></i>
+                            Add Relationship
+                        </button>
+                    </div>
+
+
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelEditCharacter">Cancel</button>
+                <button class="btn btn-primary" id="saveEditCharacter">
+                    <i class="fas fa-save"></i>
+                    Save Changes
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADDED: Location Edit Modal -->
+    <div class="modal" id="editLocationModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Edit Location</h3>
+                <button class="modal-close" id="closeEditLocationModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="editLocationForm">
+                    <input type="hidden" id="editLocationId">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editLocationName">Name</label>
+                            <input type="text" class="form-control" id="editLocationName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editLocationType">Type</label>
+                            <select class="form-control" id="editLocationType">
+                                <option value="planet">Planet</option>
+                                <option value="moon">Moon</option>
+                                <option value="station">Space Station</option>
+                                <option value="city">City</option>
+                                <option value="region">Region</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editLocationClimate">Climate</label>
+                            <input type="text" class="form-control" id="editLocationClimate">
+                        </div>
+                        <div class="form-group">
+                            <label for="editLocationTerrain">Terrain</label>
+                            <input type="text" class="form-control" id="editLocationTerrain">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="editLocationDescription">Description</label>
+                        <textarea class="form-control" id="editLocationDescription" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editLocationRelationships">Relationships</label>
+                        <div id="editLocationRelationshipsContainer">
+                            <!-- relationship rows injected here -->
+                        </div>
+                        <button type="button" class="btn btn-secondary" id="addEditLocationRelationshipBtn">
+                            <i class="fas fa-plus"></i>
+                            Add Relationship
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelEditLocation">Cancel</button>
+                <button class="btn btn-primary" id="saveEditLocation">
+                    <i class="fas fa-save"></i>
+                    Save Changes
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Operation successful!</span>
+    </div>
+
+    <!-- Group Edit Modal -->
+    <div class="modal" id="editGroupModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Edit Group</h3>
+                <button class="modal-close" id="closeEditGroupModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="editGroupForm">
+                    <input type="hidden" id="editGroupId">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editGroupName">Name</label>
+                            <input type="text" class="form-control" id="editGroupName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editGroupType">Type</label>
+                            <input type="text" class="form-control" id="editGroupType" list="groupTypeSuggestions">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="editGroupGoals">Goals</label>
+                        <textarea class="form-control" id="editGroupGoals" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="editGroupDescription">Description</label>
+                        <textarea class="form-control" id="editGroupDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="editGroupMembers">Members</label>
+                        <select class="form-control" id="editGroupMembers" multiple size="6">
+                            <!-- Member options injected -->
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelEditGroup">Cancel</button>
+                <button class="btn btn-primary" id="saveEditGroup">
+                    <i class="fas fa-save"></i>
+                    Save Changes
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Event Edit Modal -->
+    <div class="modal" id="editEventModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Edit Event</h3>
+                <button class="modal-close" id="closeEditEventModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="editEventForm">
+                    <input type="hidden" id="editEventId">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editEventTitle">Event Title</label>
+                            <input type="text" class="form-control" id="editEventTitle" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editEventDate">Date</label>
+                            <input type="text" class="form-control" id="editEventDate" placeholder="e.g., 1000 CE or 500 BCE">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="editEventDescription">Description</label>
+                        <textarea class="form-control" id="editEventDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="editEventImpact">Impact</label>
+                        <textarea class="form-control" id="editEventImpact" rows="2"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelEditEvent">Cancel</button>
+                <button class="btn btn-primary" id="saveEditEvent">
+                    <i class="fas fa-save"></i>
+                    Save Changes
+                </button>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
+
+</html>

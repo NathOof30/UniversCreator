@@ -1,0 +1,374 @@
+{
+  "id": "universe_1762790781343",
+  "name": "Galac",
+  "description": "Univers dédié à Kerrozen",
+  "type": "scifi",
+  "createdAt": "2025-11-09T17:40:46.088Z",
+  "characters": [
+    {
+      "id": "char_1762710114884",
+      "name": "Edrias",
+      "title": "MC 01",
+      "species": "Kerrozien",
+      "homeworld": "Lumis",
+      "description": "Perso principale de l'histoire Galac",
+      "relationships": [],
+      "createdAt": "2025-11-09T17:41:54.884Z",
+      "homeworldId": "loc_1762710244612"
+    },
+    {
+      "id": "char_1762710714943",
+      "name": "Maha",
+      "title": "MC 02",
+      "species": "Lumissienne",
+      "homeworld": "Lumis",
+      "description": "Amie d'Edrias",
+      "relationships": [
+        {
+          "type": "ally",
+          "target": "char_1762710114884"
+        }
+      ],
+      "createdAt": "2025-11-09T17:51:54.943Z",
+      "homeworldId": "loc_1762710244612"
+    },
+    {
+      "id": "char_1762710763626",
+      "name": "Bobo",
+      "title": "grand méchant",
+      "species": "à définir",
+      "homeworld": "loc_1762710244612",
+      "description": "le méchant",
+      "relationships": [
+        {
+          "type": "enemy",
+          "target": "char_1762710114884"
+        },
+        {
+          "type": "enemy",
+          "target": "char_1762710714943"
+        }
+      ],
+      "createdAt": "2025-11-09T17:52:43.626Z",
+      "homeworldId": "loc_1762710244612"
+    },
+    {
+      "id": "char_cf80c6a3-3d06-42c8-ba87-a46d28236283",
+      "name": "Tohmal",
+      "title": "MC - 03",
+      "species": "à définir",
+      "homeworldId": "loc_1762710244612",
+      "description": "troisième héros",
+      "relationships": [
+        {
+          "type": "ally",
+          "target": "char_1762710114884"
+        },
+        {
+          "type": "ally",
+          "target": "char_1762710714943"
+        }
+      ],
+      "createdAt": "2025-11-10T16:04:33.020Z"
+    },
+    {
+      "id": "char_6a7cfd63-1643-42c1-97aa-b50cd6c02556",
+      "name": "Khrek",
+      "title": "Mentor",
+      "species": "Kerrozien",
+      "homeworldId": "loc_1762710312924",
+      "description": "le mentor",
+      "relationships": [
+        {
+          "type": "ally",
+          "target": "char_1762710114884"
+        },
+        {
+          "type": "ally",
+          "target": "char_1762710714943"
+        },
+        {
+          "type": "ally",
+          "target": "char_cf80c6a3-3d06-42c8-ba87-a46d28236283"
+        }
+      ],
+      "createdAt": "2025-11-10T16:09:10.690Z"
+    }
+  ],
+  "locations": [
+    {
+      "id": "loc_1762710244612",
+      "name": "Lumis",
+      "type": "planet",
+      "climate": "à définir",
+      "terrain": "à définir",
+      "description": "Planète Natale d'Edrias",
+      "createdAt": "2025-11-09T17:44:04.612Z"
+    },
+    {
+      "id": "loc_1762710312924",
+      "name": "Kerrozen",
+      "type": "planet",
+      "climate": "extrêmement humide",
+      "terrain": "jungle",
+      "description": "Dernière planète non découverte",
+      "createdAt": "2025-11-09T17:45:12.924Z"
+    },
+    {
+      "id": "loc_e84f85e8-cec0-4916-909d-1a451ede3349",
+      "name": "Moon",
+      "type": "moon",
+      "climate": "None",
+      "terrain": "None",
+      "description": "",
+      "relationships": [
+        {
+          "type": "moon_of",
+          "target": "loc_1762710244612"
+        }
+      ],
+      "createdAt": "2025-11-10T16:07:15.720Z"
+    }
+  ],
+  "events": [
+    {
+      "id": "event_8edad334-1d7b-48c8-815f-100f515985e6",
+      "title": "Le commencement",
+      "date": "0",
+      "description": "commencement de tout",
+      "impact": "création de tous les univers",
+      "createdAt": "2025-11-10T16:11:45.135Z"
+    },
+    {
+      "id": "event_99d113d6-cd29-48f9-8b92-f2f3a944365f",
+      "title": "Fin des explorations",
+      "date": "1 000 000 000",
+      "description": "Fin des explorations",
+      "impact": "Tout a été découvert",
+      "createdAt": "2025-11-10T16:13:01.298Z"
+    }
+  ],
+  "groups": [
+    {
+      "id": "grp_2723639f-6b02-466d-a124-a13f7514a13d",
+      "name": "MC",
+      "type": "Group",
+      "goals": "Découvrir Kerrozen et ses secrets ",
+      "description": "Les protagonistes de l'histoire",
+      "members": [
+        "char_1762710114884",
+        "char_1762710714943",
+        "char_cf80c6a3-3d06-42c8-ba87-a46d28236283"
+      ],
+      "createdAt": "2025-11-10T16:03:14.799Z"
+    }
+  ],
+  "activityLog": [
+    {
+      "id": "act_2b18a29f-7d69-480a-b372-1eca88e07451",
+      "timestamp": "2025-11-10T16:03:14.799Z",
+      "entityType": "group",
+      "action": "create",
+      "entityId": "grp_2723639f-6b02-466d-a124-a13f7514a13d",
+      "after": {
+        "id": "grp_2723639f-6b02-466d-a124-a13f7514a13d",
+        "name": "MC",
+        "type": "Group",
+        "goals": "Découvrir Kerrozen et ses secrets ",
+        "description": "Les protagonistes de l'histoire",
+        "members": [
+          "char_1762710114884",
+          "char_1762710714943"
+        ],
+        "createdAt": "2025-11-10T16:03:14.799Z"
+      }
+    },
+    {
+      "id": "act_3dfd3ab4-f454-4da4-ac9d-81be122eb4ee",
+      "timestamp": "2025-11-10T16:04:33.020Z",
+      "entityType": "character",
+      "action": "create",
+      "entityId": "char_cf80c6a3-3d06-42c8-ba87-a46d28236283",
+      "after": {
+        "id": "char_cf80c6a3-3d06-42c8-ba87-a46d28236283",
+        "name": "Tohmal",
+        "title": "MC - 03",
+        "species": "à définir",
+        "homeworldId": "loc_1762710244612",
+        "description": "troisième héros",
+        "relationships": [
+          {
+            "type": "ally",
+            "target": "char_1762710114884"
+          },
+          {
+            "type": "ally",
+            "target": "char_1762710714943"
+          }
+        ],
+        "createdAt": "2025-11-10T16:04:33.020Z"
+      }
+    },
+    {
+      "id": "act_951fd542-cb4b-4544-a12a-ff0649c79b1f",
+      "timestamp": "2025-11-10T16:05:18.021Z",
+      "entityType": "group",
+      "action": "update",
+      "entityId": "grp_2723639f-6b02-466d-a124-a13f7514a13d",
+      "before": {
+        "id": "grp_2723639f-6b02-466d-a124-a13f7514a13d",
+        "name": "MC",
+        "type": "Group",
+        "goals": "Découvrir Kerrozen et ses secrets ",
+        "description": "Les protagonistes de l'histoire",
+        "members": [
+          "char_1762710114884",
+          "char_1762710714943"
+        ],
+        "createdAt": "2025-11-10T16:03:14.799Z"
+      },
+      "after": {
+        "id": "grp_2723639f-6b02-466d-a124-a13f7514a13d",
+        "name": "MC",
+        "type": "Group",
+        "goals": "Découvrir Kerrozen et ses secrets ",
+        "description": "Les protagonistes de l'histoire",
+        "members": [
+          "char_1762710114884",
+          "char_1762710714943",
+          "char_cf80c6a3-3d06-42c8-ba87-a46d28236283"
+        ],
+        "createdAt": "2025-11-10T16:03:14.799Z"
+      }
+    },
+    {
+      "id": "act_92294306-6b13-4813-9edf-41099d86972a",
+      "timestamp": "2025-11-10T16:07:15.720Z",
+      "entityType": "location",
+      "action": "create",
+      "entityId": "loc_e84f85e8-cec0-4916-909d-1a451ede3349",
+      "after": {
+        "id": "loc_e84f85e8-cec0-4916-909d-1a451ede3349",
+        "name": "Moon",
+        "type": "moon",
+        "climate": "None",
+        "terrain": "None",
+        "description": "",
+        "relationships": [
+          {
+            "type": "moon_of",
+            "target": "loc_1762710244612"
+          }
+        ],
+        "createdAt": "2025-11-10T16:07:15.720Z"
+      }
+    },
+    {
+      "id": "act_edcf1e89-2812-4d94-bd42-7c38d3bff46f",
+      "timestamp": "2025-11-10T16:09:10.690Z",
+      "entityType": "character",
+      "action": "create",
+      "entityId": "char_6a7cfd63-1643-42c1-97aa-b50cd6c02556",
+      "after": {
+        "id": "char_6a7cfd63-1643-42c1-97aa-b50cd6c02556",
+        "name": "Khrek",
+        "title": "Mentor",
+        "species": "Kerrozien",
+        "homeworldId": "loc_1762710312924",
+        "description": "le mentor",
+        "relationships": [
+          {
+            "type": "ally",
+            "target": "char_1762710114884"
+          },
+          {
+            "type": "ally",
+            "target": "char_1762710714943"
+          },
+          {
+            "type": "ally",
+            "target": "char_cf80c6a3-3d06-42c8-ba87-a46d28236283"
+          }
+        ],
+        "createdAt": "2025-11-10T16:09:10.690Z"
+      }
+    },
+    {
+      "id": "act_4e71d475-1d92-4c3e-bf6f-255b3504548b",
+      "timestamp": "2025-11-10T16:10:40.968Z",
+      "entityType": "character",
+      "action": "update",
+      "entityId": "char_1762710763626",
+      "before": {
+        "id": "char_1762710763626",
+        "name": "Bobo",
+        "title": "grand méchant",
+        "species": "caca",
+        "homeworld": "Lumis",
+        "description": "le méchant",
+        "relationships": [
+          {
+            "type": "enemy",
+            "target": "char_1762710114884"
+          },
+          {
+            "type": "enemy",
+            "target": "char_1762710714943"
+          }
+        ],
+        "createdAt": "2025-11-09T17:52:43.626Z",
+        "homeworldId": "loc_1762710244612"
+      },
+      "after": {
+        "id": "char_1762710763626",
+        "name": "Bobo",
+        "title": "grand méchant",
+        "species": "à définir",
+        "homeworld": "loc_1762710244612",
+        "description": "le méchant",
+        "relationships": [
+          {
+            "type": "enemy",
+            "target": "char_1762710114884"
+          },
+          {
+            "type": "enemy",
+            "target": "char_1762710714943"
+          }
+        ],
+        "createdAt": "2025-11-09T17:52:43.626Z",
+        "homeworldId": "loc_1762710244612"
+      }
+    },
+    {
+      "id": "act_013adee3-214a-4894-81af-521862d85f59",
+      "timestamp": "2025-11-10T16:11:45.136Z",
+      "entityType": "event",
+      "action": "create",
+      "entityId": "event_8edad334-1d7b-48c8-815f-100f515985e6",
+      "after": {
+        "id": "event_8edad334-1d7b-48c8-815f-100f515985e6",
+        "title": "Le commencement",
+        "date": "0",
+        "description": "commencement de tout",
+        "impact": "création de tous les univers",
+        "createdAt": "2025-11-10T16:11:45.135Z"
+      }
+    },
+    {
+      "id": "act_47744b5f-0bfa-4405-a340-c71c24dc492d",
+      "timestamp": "2025-11-10T16:13:01.298Z",
+      "entityType": "event",
+      "action": "create",
+      "entityId": "event_99d113d6-cd29-48f9-8b92-f2f3a944365f",
+      "after": {
+        "id": "event_99d113d6-cd29-48f9-8b92-f2f3a944365f",
+        "title": "Fin des explorations",
+        "date": "1 000 000 000",
+        "description": "Fin des explorations",
+        "impact": "Tout a été découvert",
+        "createdAt": "2025-11-10T16:13:01.298Z"
+      }
+    }
+  ]
+}
